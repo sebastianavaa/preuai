@@ -1,12 +1,24 @@
 import { NextResponse } from 'next/server'
+import { generateText } from 'ai'
+
+const HAIKU_MODEL = 'anthropic/claude-haiku-4.5'
+const SONNET_MODEL = 'anthropic/claude-sonnet-4.6'
+
+const MATH_KEYWORDS = /ecuaci[oó]n|resuelve|resolver|calcula|f[oó]rmula|teorema|derivada|integral|ra[ií]z|cuadr[aá]tica|funci[oó]n|gr[aá]fica|[aá]rea|per[ií]metro|probabilidad|trigonom[eé]tric|logaritmo|vector|matriz|pit[aá]goras/i
+
+function pickModel(lessonContext: string | null | undefined, lastUserMessage: string): string {
+  const isMathSubject = !!lessonContext && lessonContext.startsWith('Matemática')
+  const looksLikeMathProblem = MATH_KEYWORDS.test(lastUserMessage)
+  return isMathSubject || looksLikeMathProblem ? SONNET_MODEL : HAIKU_MODEL
+}
 
 export async function POST(req: Request) {
   try {
     const { messages, lessonContext } = await req.json()
 
-    const apiKey = process.env.OPENAI_API_KEY
+    const hasGatewayCredentials = !!(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN)
 
-    const systemPrompt = `Eres PreuAI, un tutor de inteligencia artificial experto en preparación para la PAES (Prueba de Acceso a la Educación Superior) de Chile. 
+    const systemPrompt = `Eres RumboPAES, un tutor de inteligencia artificial experto en preparación para la PAES (Prueba de Acceso a la Educación Superior) de Chile.
 
 Tu misión es ayudar a estudiantes chilenos de enseñanza media a entender los contenidos de sus materias de forma clara, motivadora y efectiva.
 
@@ -28,8 +40,8 @@ Materias que dominas:
 - Ciencias: Biología (célula, genética, evolución), Física (mecánica, electricidad, ondas), Química (materia, reacciones, estequiometría)
 - Historia y Ciencias Sociales (Historia de Chile, Historia Universal, Formación Ciudadana)`
 
-    // Si no hay API key, usamos respuestas de demo
-    if (!apiKey || apiKey === 'demo') {
+    // Sin credenciales de AI Gateway, usamos respuestas de demo
+    if (!hasGatewayCredentials) {
       const demoResponses = [
         "¡Excelente pregunta! 😊 Te explico con un ejemplo para que quede más claro. La clave está en entender el concepto base antes de aplicarlo a problemas más complejos. ¿Quieres que te muestre paso a paso cómo resolverlo?",
         "Eso que preguntas es súper importante para la PAES po 📚. El truco está en identificar las palabras clave de la pregunta y relacionarlas con la teoría que ya estudiaste. ¿Quieres que practiquemos con un ejercicio similar?",
@@ -47,31 +59,18 @@ Materias que dominas:
       })
     }
 
-    // Real OpenAI call
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          ...messages
-        ],
-        max_tokens: 500,
-        temperature: 0.7,
-      }),
+    const lastUserMessage = [...messages].reverse().find((m: { role: string }) => m.role === 'user')?.content ?? ''
+    const model = pickModel(lessonContext, lastUserMessage)
+
+    const { text } = await generateText({
+      model,
+      system: systemPrompt,
+      messages,
+      maxOutputTokens: 500,
     })
 
-    if (!response.ok) {
-      throw new Error(`OpenAI API error: ${response.status}`)
-    }
-
-    const data = await response.json()
     return NextResponse.json({
-      message: data.choices[0].message.content,
+      message: text,
       isDemo: false
     })
 

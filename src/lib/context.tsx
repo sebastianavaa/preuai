@@ -40,10 +40,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Load from localStorage on mount
   useEffect(() => {
     try {
-      const savedUser = localStorage.getItem('preuai_user')
-      const savedProgress = localStorage.getItem('preuai_progress')
-      const savedStreak = localStorage.getItem('preuai_streak')
-      const savedXP = localStorage.getItem('preuai_xp')
+      const savedUser = localStorage.getItem('rumbopaes_user')
+      const savedProgress = localStorage.getItem('rumbopaes_progress')
+      const savedStreak = localStorage.getItem('rumbopaes_streak')
+      const savedXP = localStorage.getItem('rumbopaes_xp')
 
       if (savedUser) setUser(JSON.parse(savedUser))
       if (savedProgress) setProgress(JSON.parse(savedProgress))
@@ -57,14 +57,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setUser(userData)
     setStreak(3) // demo streak
     setTotalXP(450) // demo XP
-    localStorage.setItem('preuai_user', JSON.stringify(userData))
-    localStorage.setItem('preuai_streak', '3')
-    localStorage.setItem('preuai_xp', '450')
+    localStorage.setItem('rumbopaes_user', JSON.stringify(userData))
+    localStorage.setItem('rumbopaes_streak', '3')
+    localStorage.setItem('rumbopaes_xp', '450')
   }
 
   const logout = () => {
     setUser(null)
-    localStorage.removeItem('preuai_user')
+    localStorage.removeItem('rumbopaes_user')
   }
 
   const markLessonComplete = (subjectId: string, lessonId: string, score?: number) => {
@@ -80,12 +80,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
           }
         }
       }
-      localStorage.setItem('preuai_progress', JSON.stringify(updated))
+      localStorage.setItem('rumbopaes_progress', JSON.stringify(updated))
       return updated
     })
     setTotalXP(prev => {
       const newXP = prev + 50
-      localStorage.setItem('preuai_xp', String(newXP))
+      localStorage.setItem('rumbopaes_xp', String(newXP))
       return newXP
     })
   }

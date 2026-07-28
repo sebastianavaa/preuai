@@ -21,7 +21,7 @@ export default function Sidebar() {
       <div className="p-6 border-b border-white/5">
         <Link href="/" className="flex items-center gap-2">
           <span className="text-2xl">🎓</span>
-          <span className="text-xl font-bold gradient-text">PreuAI</span>
+          <span className="text-xl font-bold gradient-text">RumboPAES</span>
         </Link>
       </div>
 

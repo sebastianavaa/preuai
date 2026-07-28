@@ -69,7 +69,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🎓</span>
-            <span className="text-xl font-bold gradient-text">PreuAI</span>
+            <span className="text-xl font-bold gradient-text">RumboPAES</span>
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm text-slate-400">
             <a href="#materias" className="hover:text-white transition-colors">Materias</a>
@@ -179,7 +179,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-black mb-4">
-              ¿Por qué <span className="gradient-text">PreuAI</span>?
+              ¿Por qué <span className="gradient-text">RumboPAES</span>?
             </h2>
             <p className="text-slate-400 text-lg">La diferencia entre un buen puntaje y uno excelente</p>
           </div>
@@ -274,9 +274,9 @@ export default function LandingPage() {
       <footer className="py-10 px-6 border-t border-white/5 text-center text-slate-600 text-sm">
         <div className="flex items-center justify-center gap-2 mb-2">
           <span>🎓</span>
-          <span className="font-bold text-slate-400">PreuAI</span>
+          <span className="font-bold text-slate-400">RumboPAES</span>
         </div>
-        <p>© 2026 PreuAI — El preuniversitario con IA para Chile 🇨🇱</p>
+        <p>© 2026 RumboPAES — El preuniversitario con IA para Chile 🇨🇱</p>
       </footer>
 
       {/* ── Auth Modal ── */}

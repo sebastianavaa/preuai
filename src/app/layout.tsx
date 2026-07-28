@@ -3,12 +3,12 @@ import './globals.css'
 import { AppProvider } from '@/lib/context'
 
 export const metadata: Metadata = {
-  title: 'PreuAI — Prepárate para la PAES con Inteligencia Artificial',
+  title: 'RumboPAES — Prepárate para la PAES con Inteligencia Artificial',
   description: 'La plataforma de preuniversitario más avanzada de Chile. Estudia Matemática, Lenguaje, Ciencias e Historia con un tutor IA disponible 24/7. Prepárate para la PAES de forma autónoma y efectiva.',
   keywords: 'PAES, preuniversitario, Chile, matemática, lenguaje, ciencias, historia, inteligencia artificial, tutor IA, preparación universitaria',
-  authors: [{ name: 'PreuAI' }],
+  authors: [{ name: 'RumboPAES' }],
   openGraph: {
-    title: 'PreuAI — Prepárate para la PAES con IA',
+    title: 'RumboPAES — Prepárate para la PAES con IA',
     description: 'Plataforma de preuniversitario con tutor de inteligencia artificial para Chile.',
     type: 'website',
   },

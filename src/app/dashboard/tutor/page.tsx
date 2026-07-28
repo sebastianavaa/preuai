@@ -21,7 +21,7 @@ function TutorContent() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: '¡Hola! Soy tu tutor IA de PreuAI 🤖\n\nEstoy aquí para ayudarte a prepararte para la PAES. Puedes preguntarme cualquier cosa sobre Matemática, Lenguaje, Ciencias o Historia. ¿Por dónde empezamos?'
+      content: '¡Hola! Soy tu tutor IA de RumboPAES 🤖\n\nEstoy aquí para ayudarte a prepararte para la PAES. Puedes preguntarme cualquier cosa sobre Matemática, Lenguaje, Ciencias o Historia. ¿Por dónde empezamos?'
     }
   ])
   const [input, setInput] = useState('')
