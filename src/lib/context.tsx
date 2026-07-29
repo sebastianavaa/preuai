@@ -16,14 +16,29 @@ interface UserProgress {
   [subjectId: string]: SubjectProgress
 }
 
+export interface SubjectDiagnostic {
+  selfRating: number // 1 (débil) - 3 (fuerte), autoevaluación del estudiante
+  quizCorrect: boolean // resultado del ejercicio real de diagnóstico
+  combinedScore: number // promedio de selfRating y quiz (1-3). Menor = mayor prioridad de refuerzo
+}
+
+export interface DiagnosticResult {
+  grade: string
+  careerTrack: string
+  subjects: Record<string, SubjectDiagnostic>
+  completedAt: string
+}
+
 interface AppContextType {
   user: { name: string; email: string } | null
   progress: UserProgress
   streak: number
   totalXP: number
+  diagnostic: DiagnosticResult | null
   markLessonComplete: (subjectId: string, lessonId: string, score?: number) => void
   getLessonProgress: (subjectId: string, lessonId: string) => LessonProgress | undefined
   getSubjectCompletionPercent: (subjectId: string, totalLessons: number) => number
+  saveDiagnostic: (result: DiagnosticResult) => void
   login: (name: string, email: string) => void
   logout: () => void
 }
@@ -36,6 +51,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<UserProgress>({})
   const [streak, setStreak] = useState(0)
   const [totalXP, setTotalXP] = useState(0)
+  const [diagnostic, setDiagnostic] = useState<DiagnosticResult | null>(null)
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -44,11 +60,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const savedProgress = localStorage.getItem('rumbopaes_progress')
       const savedStreak = localStorage.getItem('rumbopaes_streak')
       const savedXP = localStorage.getItem('rumbopaes_xp')
+      const savedDiagnostic = localStorage.getItem('rumbopaes_diagnostic')
 
       if (savedUser) setUser(JSON.parse(savedUser))
       if (savedProgress) setProgress(JSON.parse(savedProgress))
       if (savedStreak) setStreak(parseInt(savedStreak))
       if (savedXP) setTotalXP(parseInt(savedXP))
+      if (savedDiagnostic) setDiagnostic(JSON.parse(savedDiagnostic))
     } catch { /* ignore parse errors */ }
   }, [])
 
@@ -100,11 +118,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return Math.round((completed / totalLessons) * 100)
   }
 
+  const saveDiagnostic = (result: DiagnosticResult) => {
+    setDiagnostic(result)
+    localStorage.setItem('rumbopaes_diagnostic', JSON.stringify(result))
+  }
+
   return (
     <AppContext.Provider value={{
-      user, progress, streak, totalXP,
+      user, progress, streak, totalXP, diagnostic,
       markLessonComplete, getLessonProgress,
-      getSubjectCompletionPercent, login, logout
+      getSubjectCompletionPercent, saveDiagnostic, login, logout
     }}>
       {children}
     </AppContext.Provider>

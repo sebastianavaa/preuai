@@ -58,7 +58,7 @@ export default function LandingPage() {
     await new Promise(r => setTimeout(r, 800))
     login(name || 'Estudiante', email)
     setLoading(false)
-    window.location.href = '/dashboard'
+    window.location.href = isLogin ? '/dashboard' : '/dashboard/onboarding'
   }
 
   return (
@@ -199,27 +199,40 @@ export default function LandingPage() {
       {/* ── Pricing ── */}
       <section id="precios" className="py-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-black mb-4">Planes simples y justos</h2>
-            <p className="text-slate-400 text-lg">Empieza gratis, sube cuando quieras</p>
+          <div className="text-center mb-8">
+            <h2 className="text-4xl font-black mb-4">Elige tu compromiso, no un plan complicado</h2>
+            <p className="text-slate-400 text-lg">Un preuniversitario presencial cuesta desde $650.000 al año. RumboPAES: desde $47.880.</p>
+          </div>
+
+          {/* Trial banner */}
+          <div className="rounded-2xl p-5 mb-10 flex items-center gap-4 flex-wrap justify-center text-center sm:text-left sm:justify-start"
+            style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)' }}>
+            <span className="text-3xl">🎁</span>
+            <div className="flex-1">
+              <p className="font-bold text-white">Prueba gratis 10 días</p>
+              <p className="text-sm text-slate-400">Hasta 20 preguntas/día al tutor IA. Sin tarjeta de crédito.</p>
+            </div>
+            <button onClick={() => { setShowAuth(true); setIsLogin(false) }} className="btn-secondary text-sm py-2.5">
+              Empezar prueba gratis
+            </button>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                name: 'Gratis', price: '$0', period: '/mes',
-                features: ['2 materias', '20 preguntas/día al tutor IA', 'Ejercicios básicos', 'Progreso básico'],
-                cta: 'Empezar gratis', highlight: false
+                name: '3 meses', price: '$5.990', period: 'CLP/mes', total: 'Total $17.970',
+                note: 'Ideal si te quedan pocos meses para la PAES',
+                highlight: false
               },
               {
-                name: 'Pro', price: '$4.990', period: 'CLP/mes',
-                features: ['Todas las materias', 'Tutor IA ilimitado', 'Simulacros PAES', 'Análisis de errores con IA', 'Progreso detallado'],
-                cta: '¡El más popular!', highlight: true
+                name: '6 meses', price: '$4.990', period: 'CLP/mes', total: 'Total $29.940',
+                note: 'El equilibrio justo entre precio y preparación',
+                highlight: true
               },
               {
-                name: 'Premium', price: '$9.990', period: 'CLP/mes',
-                features: ['Todo Pro', 'Plan de estudio personalizado', 'Reportes avanzados', 'Prioridad en soporte', 'Acceso anticipado'],
-                cta: 'Máximo potencial', highlight: false
+                name: '12 meses', price: '$3.990', period: 'CLP/mes', total: 'Total $47.880 · todo el año',
+                note: 'El mejor precio por mes — compromiso máximo',
+                highlight: false
               }
             ].map((plan) => (
               <div key={plan.name}
@@ -229,23 +242,25 @@ export default function LandingPage() {
                   border: plan.highlight ? '1px solid rgba(99,102,241,0.5)' : '1px solid rgba(255,255,255,0.07)'
                 }}>
                 {plan.highlight && (
-                  <div className="text-xs font-bold text-indigo-400 mb-3 uppercase tracking-wider">⭐ Más popular</div>
+                  <div className="text-xs font-bold text-indigo-400 mb-3 uppercase tracking-wider">⭐ Más elegido</div>
                 )}
-                <div className="text-xl font-bold text-white mb-1">{plan.name}</div>
-                <div className="flex items-end gap-1 mb-6">
+                <div className="text-xl font-bold text-white mb-1">Plan {plan.name}</div>
+                <div className="flex items-end gap-1 mb-1">
                   <span className="text-4xl font-black gradient-text">{plan.price}</span>
                   <span className="text-slate-500 text-sm pb-1">{plan.period}</span>
                 </div>
+                <p className="text-xs text-slate-500 mb-6">{plan.total}</p>
                 <ul className="space-y-3 flex-1 mb-6">
-                  {plan.features.map(f => (
+                  {['Todas las materias', 'Tutor IA ilimitado', 'Simulacros PAES', 'Diagnóstico inicial personalizado', 'Progreso detallado'].map(f => (
                     <li key={f} className="flex items-center gap-2 text-sm text-slate-300">
                       <span className="text-green-400">✓</span> {f}
                     </li>
                   ))}
                 </ul>
+                <p className="text-xs text-slate-500 mb-4">{plan.note}</p>
                 <button onClick={() => { setShowAuth(true); setIsLogin(false) }}
                   className={plan.highlight ? 'btn-primary w-full justify-center' : 'btn-secondary w-full justify-center'}>
-                  {plan.name === 'Gratis' ? 'Empezar gratis' : 'Suscribirme'}
+                  Elegir plan {plan.name}
                 </button>
               </div>
             ))}

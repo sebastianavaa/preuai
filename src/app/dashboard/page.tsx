@@ -5,11 +5,19 @@ import { SUBJECTS, getTotalLessons } from '@/lib/subjects'
 import Sidebar from '@/components/Sidebar'
 
 function DashboardContent() {
-  const { user, streak, totalXP, getSubjectCompletionPercent } = useApp()
+  const { user, streak, totalXP, diagnostic, getSubjectCompletionPercent } = useApp()
 
   const paesDate = new Date('2026-11-15')
   const today = new Date()
   const daysLeft = Math.ceil((paesDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
+
+  const priorizedSubjects = diagnostic
+    ? [...SUBJECTS].sort((a, b) => {
+        const scoreA = diagnostic.subjects[a.id]?.combinedScore ?? 2
+        const scoreB = diagnostic.subjects[b.id]?.combinedScore ?? 2
+        return scoreA - scoreB
+      })
+    : SUBJECTS
 
   const recentActivity = [
     { subject: 'Matemática M1', lesson: 'Ecuaciones de primer grado', time: 'Hace 2 horas', score: 85 },
@@ -29,6 +37,20 @@ function DashboardContent() {
           <p className="text-slate-400">Sigamos estudiando. La PAES está a <strong className="text-indigo-400">{daysLeft} días</strong>.</p>
         </div>
 
+        {/* Diagnóstico inicial pendiente */}
+        {!diagnostic && (
+          <Link href="/dashboard/onboarding"
+            className="mb-8 rounded-2xl p-5 flex items-center gap-4 flex-wrap group cursor-pointer"
+            style={{ background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.3)' }}>
+            <span className="text-3xl">🧭</span>
+            <div className="flex-1">
+              <p className="font-bold text-white">Completa tu diagnóstico inicial</p>
+              <p className="text-sm text-slate-400">2 minutos — te decimos exactamente qué materias reforzar antes de la PAES.</p>
+            </div>
+            <span className="text-indigo-300 group-hover:text-white transition-colors font-semibold">Empezar →</span>
+          </Link>
+        )}
+
         {/* Top stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {[
@@ -47,9 +69,11 @@ function DashboardContent() {
 
         {/* Continúa estudiando */}
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🎯 Continúa estudiando</h2>
+          <h2 className="text-xl font-bold text-white mb-4">
+            🎯 {diagnostic ? 'Prioridad según tu diagnóstico' : 'Continúa estudiando'}
+          </h2>
           <div className="grid md:grid-cols-2 gap-4">
-            {SUBJECTS.slice(0, 2).map(subject => {
+            {priorizedSubjects.slice(0, 2).map(subject => {
               const totalLessons = getTotalLessons(subject)
               const pct = getSubjectCompletionPercent(subject.id, totalLessons)
               return (
